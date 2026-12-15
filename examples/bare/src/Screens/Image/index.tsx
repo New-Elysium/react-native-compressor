@@ -7,7 +7,7 @@ import type { ProgressBarRafType } from '../../Components/ProgressBar';
 import * as ImagePicker from 'react-native-image-picker';
 import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 import prettyBytes from 'pretty-bytes';
-import { Image, getFileSize, getImageMetaData } from 'react-native-compressor';
+import { Image, getFileSize, getImageMetaData } from '@psync/compressor';
 import { getFileInfo } from '../../Utils';
 const Index = () => {
   const progressRef = useRef<ProgressBarRafType>(null);

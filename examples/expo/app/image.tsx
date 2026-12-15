@@ -7,7 +7,7 @@ import type { ProgressBarRafType } from './_components/ProgressBar';
 import * as ImagePicker from 'expo-image-picker';
 import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 import prettyBytes from 'pretty-bytes';
-import { Image, getFileSize, getImageMetaData } from 'react-native-compressor';
+import { Image, getFileSize, getImageMetaData } from '@psync/compressor';
 import { getFileInfo } from './_utils';
 
 export default function ImageScreen() {

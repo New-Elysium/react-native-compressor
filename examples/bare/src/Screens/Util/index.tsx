@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { View, StyleSheet, Dimensions, Text } from 'react-native';
 import Button from '../../Components/Button';
-import { generateFilePath, getRealPath, getVideoMetaData, getFileSize, download } from 'react-native-compressor';
+import { generateFilePath, getRealPath, getVideoMetaData, getFileSize, download } from '@psync/compressor';
 import { CameraRoll } from '@react-native-camera-roll/camera-roll';
 import * as ImagePicker from 'react-native-image-picker';
 import ProgressBar from '../../Components/ProgressBar';

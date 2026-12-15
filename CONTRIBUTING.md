@@ -70,7 +70,7 @@ yarn test
 
 To edit the Objective-C or Swift files, open `examples/bare/ios/BareExample.xcworkspace` in XCode and find the source files at `Pods > Development Pods > react-native-compressor`.
 
-To edit the Java or Kotlin files, open `examples/bare/android` in Android Studio and find the source files at `react-native-compressor` under `Android`.
+To edit the Java or Kotlin files, open `examples/bare/android` in Android Studio and find the source files at `psync_compressor` under `Android`.
 
 
 ### Commit message convention
@@ -98,7 +98,17 @@ Our pre-commit hooks verify that the linter and tests pass when committing.
 
 We use [release-it](https://github.com/release-it/release-it) to make it easier to publish new versions. It handles common tasks like bumping version based on semver, creating tags and releases etc.
 
-To publish new versions, run the following:
+Releases are tagged `psync-v<version>`, because this repository also carries upstream `react-native-compressor`'s `v*` tags.
+
+The first release publishes the version already in `package.json` (`1.0.0`). Log in to npm with an account that can publish to the `@psync` scope, then run:
+
+```sh
+npm publish
+git tag psync-v1.0.0
+git push origin psync-v1.0.0
+```
+
+`npm publish` runs `prepack` (nitrogen + `bob build`) first. After that, publish new versions with:
 
 ```sh
 yarn release

@@ -9,7 +9,7 @@ import {
   UploaderHttpMethod,
   createVideoThumbnail,
   clearCache,
-} from 'react-native-compressor';
+} from '@psync/compressor';
 
 import * as ImagePicker from 'expo-image-picker';
 import { CameraRoll } from '@react-native-camera-roll/camera-roll';

@@ -1,6 +1,6 @@
 {
-  "name": "react-native-compressor",
-  "version": "2.0.6",
+  "name": "@psync/compressor",
+  "version": "1.0.0",
   "description": "Compress Image, Video, and Audio same like Whatsapp & Auto/Manual Compression | Background Upload | Download File | Create Video Thumbnail",
   "main": "lib/commonjs/index",
   "module": "lib/module/index",
@@ -76,15 +76,16 @@
     "exif",
     "metadata"
   ],
-  "repository": "https://github.com/numandev1/react-native-compressor",
+  "repository": "https://github.com/New-Elysium/react-native-compressor",
   "author": "numandev1 <muhammadnuman70@gmail.com> (https://github.com/numandev1)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/numandev1/react-native-compressor/issues"
+    "url": "https://github.com/New-Elysium/react-native-compressor/issues"
   },
-  "homepage": "https://github.com/numandev1/react-native-compressor#readme",
+  "homepage": "https://github.com/New-Elysium/react-native-compressor#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^20.5.0",

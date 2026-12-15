@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Button from './_components/Button';
 import Row from './_components/Row';
-import { Audio } from 'react-native-compressor';
+import { Audio } from '@psync/compressor';
 import { pick, types, isErrorWithCode, errorCodes } from '@react-native-documents/picker';
 import prettyBytes from 'pretty-bytes';
 import { getFileInfo } from './_utils';

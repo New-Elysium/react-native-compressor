@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from 'react';
 import { View, Text, Button, Alert, Platform, ScrollView, StyleSheet } from 'react-native';
-import { Video, getRealPath } from 'react-native-compressor';
+import { Video, getRealPath } from '@psync/compressor';
 import VideoPlayer from 'react-native-video';
 import * as ImagePicker from 'expo-image-picker';
 import prettyBytes from 'pretty-bytes';

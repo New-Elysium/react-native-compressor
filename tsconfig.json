@@ -2,7 +2,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-compressor": ["./src/index"]
+      "@psync/compressor": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

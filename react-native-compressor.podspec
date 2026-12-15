@@ -11,7 +11,7 @@ Pod::Spec.new do |s|
   s.authors      = package["author"]
 
   s.platforms    = { :ios => "13.4" }
-  s.source       = { :git => "https://github.com/numandev1/react-native-compressor.git", :tag => "#{s.version}" }
+  s.source       = { :git => "https://github.com/New-Elysium/react-native-compressor.git", :tag => "psync-v#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm,swift}"
 

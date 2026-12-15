@@ -1,8 +1,8 @@
-# CLAUDE.md — react-native-compressor
+# CLAUDE.md — @psync/compressor
 
 ## Project Overview
 
-`react-native-compressor` is a React Native library that compresses Image, Video, and Audio (WhatsApp-style auto compression, plus manual mode), with background upload/download and video thumbnail helpers. The TypeScript/JS layer is a thin wrapper over a single native module named `Compressor` implemented natively on Android (Kotlin) and iOS (Swift). It is published to npm as a library — the `examples/` apps exist only to develop and test against it.
+`@psync/compressor` (a fork of `react-native-compressor`, published under the new name) is a React Native library that compresses Image, Video, and Audio (WhatsApp-style auto compression, plus manual mode), with background upload/download and video thumbnail helpers. The TypeScript/JS layer is a thin wrapper over a single native module named `Compressor` implemented natively on Android (Kotlin) and iOS (Swift). It is published to npm as a library — the `examples/` apps exist only to develop and test against it.
 
 ## Tech Stack & Architecture
 
@@ -139,7 +139,7 @@ When you change native Swift/Kotlin code and can't run it on a device/simulator,
 - **Unsupported media:** prefer graceful, descriptive failures over cryptic native crashes — clear error messages that tell the user what happened.
 - **Commits follow Conventional Commits** (`fix:`, `feat:`, `refactor:`, `docs:`, `test:`, `chore:`). `commit-msg` hook runs commitlint; `pre-commit` hook (lefthook) runs eslint + `tsc --noEmit` on staged files. Don't bypass.
 - **Build output:** `lib/` and example workspaces excluded from lint/tsc/jest — don't edit `lib/` by hand.
-- **Releases:** cut with `yarn release` (release-it + conventional-changelog).
+- **Releases:** cut with `yarn release` (release-it + conventional-changelog). Tags are `psync-v<version>`: this repo also carries upstream's `v*` tags, so `v1.0.0` etc. are taken. Native identifiers (pod `react-native-compressor`, Swift module `react_native_compressor`, Kotlin `com.reactnativecompressor`) were deliberately not renamed.
 
 `TRIAGE.md` tracks the running triage of GitHub issues and the fixes made for them — when fixing an issue, record it there (triage row + the "Minor fixes made in this branch" list) referencing the issue number.
 

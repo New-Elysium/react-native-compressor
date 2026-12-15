@@ -9,12 +9,14 @@
 [![GitHub Repo stars](https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](#Installation)
 [![GitHub Repo stars](https://img.shields.io/badge/Expo-1B1F23?style=for-the-badge&logo=expo&logoColor=white)](#managed-expo)
 [![GitHub Repo stars](https://img.shields.io/static/v1?style=for-the-badge&message=Discord&color=5865F2&logo=Discord&logoColor=FFFFFF&label=)](https://discord.gg/6Wx8Em8KAN)
-[![GitHub Repo stars](https://img.shields.io/github/stars/numandev1/react-native-compressor?style=for-the-badge&logo=github)](https://github.com/numandev1/react-native-compressor/stargazers)
-![npm](https://img.shields.io/npm/dt/react-native-compressor?style=for-the-badge)
+[![GitHub Repo stars](https://img.shields.io/github/stars/New-Elysium/react-native-compressor?style=for-the-badge&logo=github)](https://github.com/New-Elysium/react-native-compressor/stargazers)
+[![npm](https://img.shields.io/npm/dt/@psync/compressor?style=for-the-badge)](https://www.npmjs.com/package/@psync/compressor)
 
 </div>
 
-**REACT-NATIVE-COMPRESSOR** is a react-native package, which helps us to Compress `Image`, `Video`, and `Audio` before uploading, same like **Whatsapp** without knowing the compression `algorithm`
+**@psync/compressor** is a react-native package, which helps us to Compress `Image`, `Video`, and `Audio` before uploading, same like **Whatsapp** without knowing the compression `algorithm`
+
+> `@psync/compressor` is a fork of [react-native-compressor](https://github.com/numandev1/react-native-compressor) by [numandev1](https://github.com/numandev1).
 
 <div align="center">
  <h4>Auto/Manual Compression | Background Upload | Download File | Create Video Thumbnail</h4>
@@ -28,9 +30,9 @@
 <h2 align="center">🗜️Compress Image, Video, and Audio same like Whatsapp</h2>
 </div>
 
-#### Why should we use react-native-compress over [FFmpeg](https://www.ffmpeg.org/)?
+#### Why should we use @psync/compressor over [FFmpeg](https://www.ffmpeg.org/)?
 
-We should use **react-native-compressor** instead of **FFmpeg** because **react-native-compressor** gives you same compression of **Whatsapp** (`Image, Video, and Audio`) without knowing the algorithm of compression + it is lightweight only increase **50 KB Size** Size in APK while **FFmpeg** increase ~> **9 MB Size** in **APK**, and we have to give manual image/video/Audo size and quality as well as
+We should use **@psync/compressor** instead of **FFmpeg** because **@psync/compressor** gives you same compression of **Whatsapp** (`Image, Video, and Audio`) without knowing the algorithm of compression + it is lightweight only increase **50 KB Size** Size in APK while **FFmpeg** increase ~> **9 MB Size** in **APK**, and we have to give manual image/video/Audo size and quality as well as
 
 **If you find this package useful hit the star** 🌟
 
@@ -88,7 +90,7 @@ We should use **react-native-compressor** instead of **FFmpeg** because **react-
 ## Installation
 
 ```sh
-yarn add react-native-compressor
+yarn add @psync/compressor
 ```
 
 ### [New Architecture (Turbo Module)](https://reactnative.dev/docs/new-architecture-intro) Supported
@@ -98,7 +100,7 @@ you can give feedback on [Discord channel](https://discord.gg/6Wx8Em8KAN)
 ### Managed Expo
 
 ```
-expo install react-native-compressor
+expo install @psync/compressor
 ```
 
 Add the Compressor plugin to your Expo config (`app.json`, `app.config.json` or `app.config.js`):
@@ -106,7 +108,7 @@ Add the Compressor plugin to your Expo config (`app.json`, `app.config.json` or 
 ```json
 {
   "name": "my app",
-  "plugins": ["react-native-compressor"]
+  "plugins": ["@psync/compressor"]
 }
 ```
 
@@ -144,7 +146,7 @@ The MP3 encoder this library uses (TAndroidLame) declares `allowBackup`, `label`
 Note: If you are using react-native version 0.60 or higher you don't need to link this package.
 
 ```sh
-react-native link react-native-compressor
+react-native link @psync/compressor
 ```
 
 ### Manual installation
@@ -152,7 +154,7 @@ react-native link react-native-compressor
 #### iOS
 
 1. In XCode, open Podfile
-2. paste this line `pod 'react-native-compressor', :path => '../node_modules/react-native-compressor'` into `Podfile`
+2. paste this line `pod 'react-native-compressor', :path => '../node_modules/@psync/compressor'` into `Podfile`
 3. run this command inside ios folder `pod install`
 4. Run your project (`Cmd+R`)<
 
@@ -166,7 +168,7 @@ react-native link react-native-compressor
 2. Append the following lines to `android/settings.gradle`:
    ```
    include ':react-native-compressor'
-   project(':react-native-compressor').projectDir = new File(rootProject.projectDir,'../node_modules/react-native-compressor/android')
+   project(':react-native-compressor').projectDir = new File(rootProject.projectDir,'../node_modules/@psync/compressor/android')
    ```
 3. Insert the following lines inside the dependencies block in `android/app/build.gradle`:
    ```
@@ -180,7 +182,7 @@ react-native link react-native-compressor
 ##### Automatic Image Compression Like Whatsapp
 
 ```js
-import { Image } from 'react-native-compressor';
+import { Image } from '@psync/compressor';
 
 const result = await Image.compress('file://path_of_file/image.jpg');
 // OR
@@ -197,7 +199,7 @@ const result = await Image.compress('https://path_of_file/image.jpg', {
 ##### Manual Image Compression
 
 ```js
-import { Image } from 'react-native-compressor';
+import { Image } from '@psync/compressor';
 
 const result = await Image.compress('file://path_of_file/image.jpg', {
   compressionMethod: 'manual',
@@ -211,7 +213,7 @@ const result = await Image.compress('file://path_of_file/image.jpg', {
 ##### Automatic Video Compression Like Whatsapp
 
 ```js
-import { Video } from 'react-native-compressor';
+import { Video } from '@psync/compressor';
 
 const result = await Video.compress(
   'file://path_of_file/BigBuckBunny.mp4',
@@ -242,7 +244,7 @@ const result = await Video.compress(
 ##### Manual Video Compression
 
 ```js
-import { Video } from 'react-native-compressor';
+import { Video } from '@psync/compressor';
 
 const result = await Video.compress(
   'file://path_of_file/BigBuckBunny.mp4',
@@ -258,7 +260,7 @@ const result = await Video.compress(
 ##### Cancel Video Compression
 
 ```js
-import { Video } from 'react-native-compressor';
+import { Video } from '@psync/compressor';
 
 let cancellationVideoId = '';
 
@@ -286,7 +288,7 @@ Video.cancelCompression(cancellationVideoId);
 ### Audio
 
 ```js
-import { Audio } from 'react-native-compressor';
+import { Audio } from '@psync/compressor';
 
 const result = await Audio.compress(
   'file://path_of_file/file_example_MP3_2MG.wav', // recommended wav file but can be use mp3 file
@@ -308,7 +310,7 @@ const result = await Audio.compress(
 ### Background Upload
 
 ```js
-import { backgroundUpload } from 'react-native-compressor';
+import { backgroundUpload } from '@psync/compressor';
 
 const headers = {};
 
@@ -340,7 +342,7 @@ for cancellation Upload, there is two ways
 
 ##### cancelUpload (support single and all)
 ```js
-import { cancelUpload, backgroundUpload } from 'react-native-compressor';
+import { cancelUpload, backgroundUpload } from '@psync/compressor';
 
 // if we will call without passing any param then it will remove last pushed uploading
 cancelUpload()
@@ -363,7 +365,7 @@ cancelUpload(videoId)
 
 ##### cancel by calling abort
 ```js
-import { backgroundUpload } from 'react-native-compressor';
+import { backgroundUpload } from '@psync/compressor';
 
 const abortSignalRef = useRef(new AbortController());
 
@@ -383,7 +385,7 @@ abortSignalRef.current?.abort(); // this will cancel uploading
 ### Download File
 
 ```js
-import { download } from 'react-native-compressor';
+import { download } from '@psync/compressor';
 
 const downloadFileUrl = await download(url, (progress) => {
   console.log('downloadProgress: ', progress);
@@ -393,7 +395,7 @@ const downloadFileUrl = await download(url, (progress) => {
 ### Video Thumbnail
 
 ```js
-import { createVideoThumbnail, clearCache } from 'react-native-compressor';
+import { createVideoThumbnail, clearCache } from '@psync/compressor';
 
 const thumbnail = await createVideoThumbnail(videoUri);
 
@@ -602,7 +604,7 @@ for cancellation Upload, there is two ways, you can use one of it
 if you want to get metadata of video than you can use this function
 
 ```js
-import { getVideoMetaData } from 'react-native-compressor';
+import { getVideoMetaData } from '@psync/compressor';
 
 const metaData = await getVideoMetaData(filePath);
 ```
@@ -624,7 +626,7 @@ const metaData = await getVideoMetaData(filePath);
 if you want to get metadata of video than you can use this function
 
 ```js
-import { getImageMetaData } from 'react-native-compressor';
+import { getImageMetaData } from '@psync/compressor';
 
 const metaData = await getImageMetaData(filePath);
 ```
@@ -652,7 +654,7 @@ if you want to convert
 then you can call `getRealPath` function like this
 
 ```js
-import { getRealPath } from 'react-native-compressor';
+import { getRealPath } from '@psync/compressor';
 
 const realPath = await getRealPath(fileUri, 'video'); //   file://file_path.extension
 ```
@@ -664,7 +666,7 @@ const realPath = await getRealPath(fileUri, 'video'); //   file://file_path.exte
 if you wanna make random file path in cache folder then you can use this method like this
 
 ```js
-import { generateFilePath } from 'react-native-compressor';
+import { generateFilePath } from '@psync/compressor';
 
 const randomFilePathForSaveFile = await generateFilePath('mp4'); //   file://file_path.mp4
 ```

@@ -8,7 +8,7 @@ import {
   ScrollView,
   StyleSheet,
 } from 'react-native';
-import { Video, getRealPath } from 'react-native-compressor';
+import { Video, getRealPath } from '@psync/compressor';
 import VideoPlayer from 'react-native-video';
 import * as ImagePicker from 'react-native-image-picker';
 import prettyBytes from 'pretty-bytes';
