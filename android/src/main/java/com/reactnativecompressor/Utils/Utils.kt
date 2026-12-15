@@ -89,6 +89,8 @@ object Utils {
         }
     }
 
+    // URI(...).toURL() would reject URLs with unencoded characters that URL(String) accepts.
+    @Suppress("DEPRECATION")
     @JvmStatic
     fun getFileSizeFromURL(urlString: String?): Int {
         val url: URL

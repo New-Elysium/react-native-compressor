@@ -19,20 +19,13 @@ import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.net.MalformedURLException
 
 object ImageCompressor {
     private const val TAG = "ImageCompressor"
 
     fun getRNFileUrl(filePath: String?): String? {
-        var filePath = filePath
-        val returnAbleFile = File(filePath)
-        try {
-            filePath = returnAbleFile.toURL().toString()
-        } catch (e: MalformedURLException) {
-            e.printStackTrace()
-        }
-        return filePath
+        // Same "file:/abs/path" string the deprecated File.toURL() produced for a file.
+        return "file:" + File(filePath).absolutePath
     }
 
     fun findActualSize(image: Bitmap, maxWidth: Int, maxHeight: Int): ImageSize {
@@ -275,9 +268,6 @@ object ImageCompressor {
         }
         options.inSampleSize = calculateInSampleSize(options, actualWidth, actualHeight)
         options.inJustDecodeBounds = false
-        options.inDither = false
-        options.inPurgeable = true
-        options.inInputShareable = true
         options.inTempStorage = ByteArray(16 * 1024)
         try {
             bmp = BitmapFactory.decodeFile(imagePath, options)
@@ -298,9 +288,7 @@ object ImageCompressor {
         val canvas = Canvas(scaledBitmap!!)
         canvas.setMatrix(scaleMatrix)
         canvas.drawBitmap(bmp!!, middleX - bmp.width / 2, middleY - bmp.height / 2, Paint(Paint.FILTER_BITMAP_FLAG))
-        if (bmp != null) {
-            bmp.recycle()
-        }
+        bmp.recycle()
         scaledBitmap = correctImageOrientation(scaledBitmap, imagePath)
         val imageDataByteArrayOutputStream = compress(scaledBitmap, compressorOptions.output, compressorOptions.quality,compressorOptions.disablePngTransparency)
         val compressedImagePath=encodeImage(imageDataByteArrayOutputStream, isBase64, compressorOptions.output.toString(),imagePath, reactContext)

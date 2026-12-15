@@ -61,6 +61,7 @@ class CreateVideoThumbnailClass(private val reactContext: ReactApplicationContex
             }
         }
 
+        @Suppress("UNCHECKED_CAST")
         val headers: Map<String, String> = if (options.hasKey("headers")) options.getMap("headers")!!.toHashMap() as Map<String, String> else HashMap<String, String>()
         val quality = if (options.hasKey("quality")) (options.getDouble("quality") * 100).toInt().coerceIn(0, 100) else DEFAULT_THUMBNAIL_QUALITY
         val fileName = if (TextUtils.isEmpty(cacheName)) "thumb-" + UUID.randomUUID().toString() else "$cacheName.$format"
@@ -105,15 +106,13 @@ class CreateVideoThumbnailClass(private val reactContext: ReactApplicationContex
           val thumbnailDir: String = reactContext.getApplicationContext().getCacheDir().getAbsolutePath() + cacheDirectory
           val thumbnailDirFile = createDirIfNotExists(thumbnailDir)
 
-          if (thumbnailDirFile != null) {
-            val files = thumbnailDirFile.listFiles()
+          val files = thumbnailDirFile.listFiles()
 
-            // Loop through the files and delete them
-            if (files != null) {
-              for (file in files) {
-                if (file.isFile) {
-                  file.delete()
-                }
+          // Loop through the files and delete them
+          if (files != null) {
+            for (file in files) {
+              if (file.isFile) {
+                file.delete()
               }
             }
           }

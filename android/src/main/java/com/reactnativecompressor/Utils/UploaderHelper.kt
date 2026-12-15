@@ -102,6 +102,8 @@ class CountingRequestBody(
 }
 
 
+// JS passes string-valued headers/parameters; toHashMap() is untyped.
+@Suppress("UNCHECKED_CAST")
 fun convertReadableMapToUploaderOptions(options: ReadableMap): UploaderOptions {
   val headers = options.getMap("headers")?.toHashMap() as? Map<String, String>
   val httpMethod = HttpMethod.valueOf(options.getString("httpMethod") ?: "POST")
