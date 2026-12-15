@@ -13,6 +13,8 @@ Legend:
 
 | Issue | Triage | Notes |
 | --- | --- | --- |
+| #413 | real, fixed here | Android `Audio.compress` decoded non-WAV input with jlayer, which only handles MP3, so m4a/AAC, ogg, flac, ... became empty WAVs and LAME encoded silence. Ported from v1 1.19.3: a MediaCodec `AudioTranscoder` decodes any supported input to PCM WAV, and failures now reject instead of resolving with the original file. |
+| #300 | real, fixed here | Android: cancelling one video compression stopped every compression in flight (process-wide `isRunning`). Ported upstream #420: per-compression cancel flag, and the promise settles exactly once. |
 | #428 | real, fixed here | Android `Video.compress` rejected with the bare `CodecException` message, which is usually empty, so every codec failure read the same. This branch appends `CodecException.diagnosticInfo` (e.g. `android.media.MediaCodec.error_neg_12` = `NO_MEMORY`) to the rejection message. |
 | #423 | real, fixed here | Android `Video.compress` rejects with `NO_MEMORY` on Samsung Exynos encoders (`c2.exynos.h264.encoder`) at higher resolutions (e.g. 1080p manual mode). #399 set `KEY_PRIORITY = 0` + `KEY_OPERATING_RATE = Short.MAX_VALUE`; Exynos accepts them in `configure()` but fails `start()` ("real-time(32767 fps) is not supported"), which the `prepareEncoder` fallback doesn't cover. Small `auto` outputs (360×640) still fit the realtime budget. This branch removes both keys. Verified on a Galaxy A56 (Exynos 1580): 1080p manual fails with the keys and succeeds without them (94.1 MB → 32.0 MB). |
 | #406 | real, fixed here | Nitro module not linked in Android **release** builds (works in debug). R8 strips the `HybridCompressor` implementation, which is instantiated from C++/JNI by class name (`NitroCompressorOnLoad.cpp` `kJavaDescriptor`) and was the only Nitro class lacking keep protection — the generated spec has `@DoNotStrip @Keep`, but the hand-written impl didn't. This branch annotates `HybridCompressor` with `@DoNotStrip @Keep` (the same convention nitrogen and other Nitro modules like react-native-mmkv use), so no consumer ProGuard rules are needed. Verified with a minified release build: without the annotation R8 lists the class in `usage.txt` (removed); with it, the class + no-arg constructor are kept in `mapping.txt`. |
@@ -88,6 +90,11 @@ These should be closed upstream unless a current repro still exists on the lates
 
 ## Minor fixes made in this branch
 
+- Android: register the Nitrogen Kotlin sources in `kotlin.srcDirs` for AGP 9 (upstream #435)
+- iOS: `Image.compress` rejects the promise instead of raising an `NSException` that aborts the app (upstream #411, the v2 counterpart of #413's iOS change)
+- iOS: `NextLevelSessionExporter` completes exactly once on every failure path, so `Video.compress` no longer hangs (upstream #421)
+- Android: decode non-WAV audio through MediaCodec instead of jlayer before LAME encoding (#413)
+- Android: per-compression video cancellation; the promise settles exactly once and partial output is deleted (upstream #420, #300)
 - Android: enable `buildConfig` generation for AGP 8+ builds
 - Android: clamp metadata parsing and reject invalid transcode output
 - Android: adaptive video compression profile for high-resolution inputs
