@@ -91,7 +91,7 @@ These should be closed upstream unless a current repro still exists on the lates
 ## Minor fixes made in this branch
 
 - Android: register the Nitrogen Kotlin sources in `kotlin.srcDirs` for AGP 9 (upstream #435)
-- iOS: `Image.compress` rejects the promise instead of raising an `NSException` that aborts the app (upstream #411, the v2 counterpart of #413's iOS change)
+- iOS: `Image.compress` rejects the promise instead of raising an `NSException` that aborts the app (upstream #411). Unlike v1's #413, which kept the `raise()` ahead of its new `throw` and so still aborted, #411 removes the raises; base64 inputs now reject with the same error-domain code as file inputs
 - iOS: `NextLevelSessionExporter` completes exactly once on every failure path, so `Video.compress` no longer hangs (upstream #421)
 - Android: decode non-WAV audio through MediaCodec instead of jlayer before LAME encoding (#413)
 - Android: per-compression video cancellation; the promise settles exactly once and partial output is deleted (upstream #420, #300)

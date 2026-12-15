@@ -38,7 +38,7 @@ class ImageMain {
                 }
             }
         } catch {
-            reject(error.localizedDescription, error.localizedDescription, nil)
+            reject((error as NSError).domain, error.localizedDescription, error)
         }
     }
     
