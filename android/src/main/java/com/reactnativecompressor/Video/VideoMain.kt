@@ -104,10 +104,12 @@ class VideoMain(private val reactContext: ReactApplicationContext) {
       metaRetriever.intOf(MediaMetadataRetriever.METADATA_KEY_BITRATE)?.let { params.putInt("bitrate", it) }
       metaRetriever.intOf(MediaMetadataRetriever.METADATA_KEY_NUM_TRACKS)?.let { params.putInt("trackCount", it) }
       // The exact frame count is exposed by the retriever on API 28+; track formats usually omit it.
-      if (hasVideo && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      val frameCount = if (hasVideo && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         metaRetriever.intOf(MediaMetadataRetriever.METADATA_KEY_VIDEO_FRAME_COUNT)?.takeIf { it > 0 }
-          ?.let { params.putInt("frameCount", it) }
+      } else {
+        null
       }
+      frameCount?.let { params.putInt("frameCount", it) }
 
       val location = metaRetriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_LOCATION)
       if (location != null) {
@@ -120,15 +122,14 @@ class VideoMain(private val reactContext: ReactApplicationContext) {
 
       // Track-level details: format, codec, colour transfer and audio parameters. Failing to read
       // them must not lose everything gathered above.
-      try {
-        readTrackDetails(srcPath, params, hasVideo)
+      val colorTransfer = try {
+        readTrackDetails(srcPath, params, hasVideo, frameCount != null)
       } catch (e: Exception) {
         Log.w("getVideoMetaData", "Failed to read track details", e)
-      }
-      if (!params.hasKey("isHDR")) {
-        params.putBoolean("isHDR", false)
-        params.putString("colorTransfer", "sdr")
-      }
+        null
+      } ?: "sdr"
+      params.putString("colorTransfer", colorTransfer)
+      params.putBoolean("isHDR", colorTransfer == "hlg" || colorTransfer == "pq")
 
       promise.resolve(params)
     } catch (e: Exception) {
@@ -143,10 +144,17 @@ class VideoMain(private val reactContext: ReactApplicationContext) {
   }
 
   /**
-   * Reads per-track details the retriever does not expose: the video codec and colour transfer, the
-   * frame rate/count, and the audio track's bitrate, sample rate and channel count.
+   * Reads per-track details the retriever does not expose: the video codec, frame rate/count and
+   * bitrate, and the audio track's bitrate, sample rate and channel count. Returns the video track's
+   * colour transfer, or null when there is none.
+   *
+   * Tracks what it has read in locals rather than with `params.hasKey`: a native map snapshots its
+   * contents on the first read, so `hasKey`, and the `toHashMap()` the binding later converts the
+   * result with, would miss every field written after that read.
    */
-  private fun readTrackDetails(srcPath: String?, params: WritableMap, hasVideo: Boolean) {
+  private fun readTrackDetails(srcPath: String?, params: WritableMap, hasVideo: Boolean, hasFrameCount: Boolean): String? {
+    var colorTransfer: String? = null
+    var readAudio = false
     val extractor = MediaExtractor()
     try {
       extractor.setDataSource(srcPath!!)
@@ -154,19 +162,18 @@ class VideoMain(private val reactContext: ReactApplicationContext) {
         val format = extractor.getTrackFormat(index)
         val mime = format.getString(MediaFormat.KEY_MIME) ?: continue
         when {
-          hasVideo && mime.startsWith("video/") && !params.hasKey("codec") -> {
+          hasVideo && mime.startsWith("video/") && colorTransfer == null -> {
             params.putString("codec", normalizeCodec(mime, format))
             format.floatOrNull(MediaFormat.KEY_FRAME_RATE)?.let { params.putDouble("frameRate", it.toDouble()) }
             format.intOrNull(MediaFormat.KEY_BIT_RATE)?.let { params.putInt("bitrate", it) }
             // Fallback for when the retriever could not report the frame count.
-            if (!params.hasKey("frameCount")) {
+            if (!hasFrameCount) {
               format.intOrNull("frame-count")?.let { params.putInt("frameCount", it) }
             }
-            val transfer = colorTransferName(format.intOrNull(MediaFormat.KEY_COLOR_TRANSFER))
-            params.putString("colorTransfer", transfer)
-            params.putBoolean("isHDR", transfer == "hlg" || transfer == "pq")
+            colorTransfer = colorTransferName(format.intOrNull(MediaFormat.KEY_COLOR_TRANSFER))
           }
-          mime.startsWith("audio/") && !params.hasKey("audioSampleRate") -> {
+          mime.startsWith("audio/") && !readAudio -> {
+            readAudio = true
             format.intOrNull(MediaFormat.KEY_BIT_RATE)?.let { params.putInt("audioBitrate", it) }
             format.intOrNull(MediaFormat.KEY_SAMPLE_RATE)?.let { params.putInt("audioSampleRate", it) }
             format.intOrNull(MediaFormat.KEY_CHANNEL_COUNT)?.let { params.putInt("audioChannels", it) }
@@ -176,6 +183,7 @@ class VideoMain(private val reactContext: ReactApplicationContext) {
     } finally {
       extractor.release()
     }
+    return colorTransfer
   }
 
   private fun MediaMetadataRetriever.intOf(key: Int): Int? = extractMetadata(key)?.toIntOrNull()
