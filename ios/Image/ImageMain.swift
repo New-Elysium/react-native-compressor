@@ -13,8 +13,7 @@ class ImageMain {
             
             if options.input != InputType.base64 {
                 ImageCompressor.getAbsoluteImagePath(value, options: options) { absoluteImagePath in
-                    // The escaping completion runs outside the outer do/catch,
-                    // so failures here need their own catch to reject.
+                    // This closure runs later, outside the do/catch below, so it needs its own.
                     do {
                         if options.autoCompress {
                             let result = try ImageCompressor.autoCompressHandler(imagePath: absoluteImagePath, base64: nil, options: options)
@@ -24,7 +23,7 @@ class ImageMain {
                             resolve(result)
                         }
                     } catch {
-                        reject((error as NSError).domain, error.localizedDescription, error)
+                        reject(error.localizedDescription, error.localizedDescription, nil)
                     }
                     MediaCache.removeCompletedImagePath(absoluteImagePath)
                 }
@@ -38,7 +37,7 @@ class ImageMain {
                 }
             }
         } catch {
-            reject((error as NSError).domain, error.localizedDescription, error)
+            reject(error.localizedDescription, error.localizedDescription, nil)
         }
     }
     

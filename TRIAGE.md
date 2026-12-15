@@ -13,6 +13,8 @@ Legend:
 
 | Issue | Triage | Notes |
 | --- | --- | --- |
+| #414 | real, fixed here | `Image.compress` decoded at full native resolution before resizing, which OOM-crashes lower-RAM devices on batches of large photos. iOS now decodes downsampled and upright in one ImageIO step; Android manual mode (file and base64) uses `inSampleSize`. Both fit inside `maxWidth`/`maxHeight` without upscaling. Android also stops copying the source's `Orientation` and size EXIF tags onto the already-rotated output, which told viewers to rotate it a second time. |
+| #430 | real, fixed here | iOS `Image.compress` aborted the app instead of rejecting when the image was missing or undecodable, and on encoding, metadata or write failures: those paths raised `NSException` or force-unwrapped, and Swift's `do/catch` in `ImageMain` can't catch an Objective-C exception. This branch throws Swift errors that `ImageMain` turns into promise rejections (including inside the async `getAbsoluteImagePath` callback). The Release-only `vImageScale_ARGB8888` use-after-free and the stretched-rotation case from the same report are gone with the #414 decode path, which no longer uses `manualResize` / `scaleAndRotateImage`. |
 | #413 | real, fixed here | Android `Audio.compress` decoded non-WAV input with jlayer, which only handles MP3, so m4a/AAC, ogg, flac, ... became empty WAVs and LAME encoded silence. Ported from v1 1.19.3: a MediaCodec `AudioTranscoder` decodes any supported input to PCM WAV, and failures now reject instead of resolving with the original file. |
 | #300 | real, fixed here | Android: cancelling one video compression stopped every compression in flight (process-wide `isRunning`). Ported upstream #420: per-compression cancel flag, and the promise settles exactly once. |
 | #428 | real, fixed here | Android `Video.compress` rejected with the bare `CodecException` message, which is usually empty, so every codec failure read the same. This branch appends `CodecException.diagnosticInfo` (e.g. `android.media.MediaCodec.error_neg_12` = `NO_MEMORY`) to the rejection message. |
@@ -92,7 +94,7 @@ These should be closed upstream unless a current repro still exists on the lates
 
 - Expo plugin: add `tools:replace` for the `<application>` attributes (`allowBackup`, `label`, `supportsRtl`) the app sets, so TAndroidLame's manifest no longer fails the merge (e.g. `allowBackup="false"`); README documents the same fix for bare apps
 - Android: register the Nitrogen Kotlin sources in `kotlin.srcDirs` for AGP 9 (upstream #435)
-- iOS: `Image.compress` rejects the promise instead of raising an `NSException` that aborts the app (upstream #411). Unlike v1's #413, which kept the `raise()` ahead of its new `throw` and so still aborted, #411 removes the raises; base64 inputs now reject with the same error-domain code as file inputs
+- iOS: `Image.compress` rejects the promise instead of raising an `NSException` that aborts the app (upstream #411, since rewritten by upstream #415, see #430 below). Unlike v1's #413, which kept the `raise()` ahead of its new `throw` and so still aborted, these remove the raises
 - iOS: `NextLevelSessionExporter` completes exactly once on every failure path, so `Video.compress` no longer hangs (upstream #421)
 - Android: decode non-WAV audio through MediaCodec instead of jlayer before LAME encoding (#413)
 - Android: per-compression video cancellation; the promise settles exactly once and partial output is deleted (upstream #420, #300)
@@ -110,3 +112,5 @@ These should be closed upstream unless a current repro still exists on the lates
 - Android: rewrite `NitroPromiseAdapter` in Java so the Nitro module compiles across all React Native versions regardless of `Promise.reject`'s `code` nullability (#404)
 - Android: drop `KEY_PRIORITY`/`KEY_OPERATING_RATE` from the encoder format so Exynos H.264 encoders don't fail `start()` with `NO_MEMORY` (#423)
 - Android: name the codec error (`CodecException.diagnosticInfo`) when video compression fails (#428)
+- Android/iOS: downsample while decoding in `Image.compress` to avoid OOM on large photos, and fit manual output inside both bounds without upscaling (#414)
+- iOS: reject the `Image.compress` promise instead of crashing on missing or undecodable images and on encoding, metadata or write failures (#430)
