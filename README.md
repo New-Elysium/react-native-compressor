@@ -141,6 +141,10 @@ The MP3 encoder this library uses (TAndroidLame) declares `allowBackup`, `label`
     ...>
 ```
 
+#### iOS: CocoaPods only, no Swift Package Manager yet
+
+React Native 0.88 can build iOS apps with Swift Package Manager (`npx react-native spm`) instead of CocoaPods. This package can't be built that way yet: it is a [Nitro module](https://nitro.margelo.com), and `react-native-nitro-modules` supports Swift Package Manager only in its prerelease V1 versions. Build iOS with CocoaPods (`pod install`).
+
 ### Linking (for React Native <= 0.59 only)
 
 Note: If you are using react-native version 0.60 or higher you don't need to link this package.
