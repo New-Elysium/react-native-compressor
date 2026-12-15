@@ -1,3 +1,4 @@
+import { describe, expect, it } from '@jest/globals';
 import { replaceLameApplicationAttributes } from '../src/expo-plugin/manifest';
 
 const manifestWith = (application: Record<string, string>) =>
@@ -19,12 +20,12 @@ describe('expo plugin: TAndroidLame manifest conflicts', () => {
     );
 
     expect(manifest.manifest.$['xmlns:tools']).toBe('http://schemas.android.com/tools');
-    expect(manifest.manifest.application[0].$['tools:replace']).toBe('android:icon,android:allowBackup,android:label');
+    expect(manifest.manifest.application?.[0]?.$['tools:replace']).toBe('android:icon,android:allowBackup,android:label');
   });
 
   it('does not name attributes the app leaves unset', () => {
     const manifest = replaceLameApplicationAttributes(manifestWith({}));
 
-    expect(manifest.manifest.application[0].$['tools:replace']).toBeUndefined();
+    expect(manifest.manifest.application?.[0]?.$['tools:replace']).toBeUndefined();
   });
 });
