@@ -126,6 +126,19 @@ eas build
 
 Automatic linking is supported for both `Android` and `IOS`
 
+#### Android: `Manifest merger failed : Attribute application@allowBackup`
+
+The MP3 encoder this library uses (TAndroidLame) declares `allowBackup`, `label` and `supportsRtl` on its `<application>`, so an app that sets a different value fails the manifest merge. The Expo plugin above handles this. In a bare app, add `tools:replace` for the attributes your `<application>` sets in `android/app/src/main/AndroidManifest.xml`:
+
+```xml
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+          xmlns:tools="http://schemas.android.com/tools">
+  <application
+    android:allowBackup="false"
+    tools:replace="android:allowBackup"
+    ...>
+```
+
 ### Linking (for React Native <= 0.59 only)
 
 Note: If you are using react-native version 0.60 or higher you don't need to link this package.

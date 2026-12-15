@@ -90,6 +90,7 @@ These should be closed upstream unless a current repro still exists on the lates
 
 ## Minor fixes made in this branch
 
+- Expo plugin: add `tools:replace` for the `<application>` attributes (`allowBackup`, `label`, `supportsRtl`) the app sets, so TAndroidLame's manifest no longer fails the merge (e.g. `allowBackup="false"`); README documents the same fix for bare apps
 - Android: register the Nitrogen Kotlin sources in `kotlin.srcDirs` for AGP 9 (upstream #435)
 - iOS: `Image.compress` rejects the promise instead of raising an `NSException` that aborts the app (upstream #411). Unlike v1's #413, which kept the `raise()` ahead of its new `throw` and so still aborted, #411 removes the raises; base64 inputs now reject with the same error-domain code as file inputs
 - iOS: `NextLevelSessionExporter` completes exactly once on every failure path, so `Video.compress` no longer hangs (upstream #421)
