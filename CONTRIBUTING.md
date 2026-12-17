@@ -100,12 +100,12 @@ We use [release-it](https://github.com/release-it/release-it) to make it easier 
 
 Releases are tagged `psync-v<version>`, because this repository also carries upstream `react-native-compressor`'s `v*` tags.
 
-To publish the version already in `package.json` (`1.0.1`), log in to npm with an account that can publish to the `@psync` scope, then run:
+To publish the version already in `package.json` (`2.0.0`), log in to npm with an account that can publish to the `@psync` scope, then run:
 
 ```sh
 npm publish
-git tag psync-v1.0.1
-git push origin psync-v1.0.1
+git tag psync-v2.0.0
+git push origin psync-v2.0.0
 ```
 
 `npm publish` runs `prepack` (nitrogen + `bob build`) first. After that, publish new versions with:
