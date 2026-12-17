@@ -10,12 +10,13 @@ class AudioOptions: NSObject {
             switch key {
             case "quality":
                 options.quality = (value as? String) ?? "medium"
+            // Nitro passes JS numbers as Swift Double, which `as? Int` never matches.
             case "bitrate":
-                options.bitrate = (value as? Int) ?? -1
+                options.bitrate = (value as? NSNumber)?.intValue ?? -1
             case "samplerate":
-                options.samplerate = (value as? Int) ?? -1
+                options.samplerate = (value as? NSNumber)?.intValue ?? -1
             case "channels":
-                options.channels = (value as? Int) ?? -1
+                options.channels = (value as? NSNumber)?.intValue ?? -1
            
             default:
                 break

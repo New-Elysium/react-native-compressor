@@ -65,7 +65,7 @@ class Uploader: NSObject, URLSessionDataDelegate, URLSessionTaskDelegate {
       
       let parameters = options["parameters"] as? [String: String]
         
-      let uploadType = options["uploadType"] as? Int ?? 0
+      let uploadType = (options["uploadType"] as? NSNumber)?.intValue ?? 0
           
 
       let headers = options["headers"] as? [String: String] ?? [:]
