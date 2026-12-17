@@ -1,6 +1,7 @@
 // Copyright AudioKit. All Rights Reserved. Revision History at http://github.com/AudioKit/AudioKit/
 
 import AVFoundation
+import AudioToolbox
 
 // MARK: - internal helper functions
 
@@ -227,7 +228,9 @@ extension FormatConverter {
                 AVFormatIDKey: formatKey,
                 AVSampleRateKey: sampleRate,
                 AVNumberOfChannelsKey: channels,
-                AVEncoderBitRateKey: Int(options.bitRate) / perChannel,
+                AVEncoderBitRateKey: FormatConverter.supportedAACBitRate(Int(options.bitRate) / perChannel,
+                                                                         sampleRate: sampleRate,
+                                                                         channels: channels),
                 AVEncoderBitRateStrategyKey: AVAudioBitRateStrategy_Constant,
             ]
         } else {
@@ -323,4 +326,47 @@ extension FormatConverter {
     }
 }
 
+extension FormatConverter {
+    /// The AAC encoder only accepts certain bit rates for a given sample rate and channel count
+    /// (e.g. low-sample-rate mono speech), and fails the export with "Cannot Encode Media"
+    /// (-11861 / -12651) otherwise. Returns the highest supported rate at or below `requested`,
+    /// else the lowest supported one; `requested` unchanged if the encoder can't be queried.
+    static func supportedAACBitRate(_ requested: Int, sampleRate: Double, channels: UInt32) -> Int {
+        var input = AudioStreamBasicDescription(mSampleRate: sampleRate,
+                                                mFormatID: kAudioFormatLinearPCM,
+                                                mFormatFlags: kAudioFormatFlagIsFloat | kAudioFormatFlagIsPacked,
+                                                mBytesPerPacket: 4 * channels,
+                                                mFramesPerPacket: 1,
+                                                mBytesPerFrame: 4 * channels,
+                                                mChannelsPerFrame: channels,
+                                                mBitsPerChannel: 32,
+                                                mReserved: 0)
+        var output = AudioStreamBasicDescription()
+        output.mSampleRate = sampleRate
+        output.mFormatID = kAudioFormatMPEG4AAC
+        output.mChannelsPerFrame = channels
 
+        var converterRef: AudioConverterRef?
+        guard AudioConverterNew(&input, &output, &converterRef) == noErr, let converter = converterRef else {
+            return requested
+        }
+        defer { AudioConverterDispose(converter) }
+
+        var size: UInt32 = 0
+        guard AudioConverterGetPropertyInfo(converter, kAudioConverterApplicableEncodeBitRates, &size, nil) == noErr,
+              size >= UInt32(MemoryLayout<AudioValueRange>.size) else {
+            return requested
+        }
+        var ranges = [AudioValueRange](repeating: AudioValueRange(), count: Int(size) / MemoryLayout<AudioValueRange>.size)
+        guard AudioConverterGetProperty(converter, kAudioConverterApplicableEncodeBitRates, &size, &ranges) == noErr else {
+            return requested
+        }
+
+        let rates = ranges.map { Int($0.mMaximum) }.filter { $0 > 0 }
+        let chosen = rates.filter { $0 <= requested }.max() ?? rates.min() ?? requested
+        if chosen != requested {
+            print("AAC bit rate \(requested) unsupported at \(sampleRate) Hz x \(channels) ch, using \(chosen)")
+        }
+        return chosen
+    }
+}

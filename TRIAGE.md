@@ -121,3 +121,4 @@ These should be closed upstream unless a current repro still exists on the lates
 - Android/iOS: downsample while decoding in `Image.compress` to avoid OOM on large photos, and fit manual output inside both bounds without upscaling (#414)
 - iOS: reject the `Image.compress` promise instead of crashing on missing or undecodable images and on encoding, metadata or write failures (#430)
 - Android/iOS: metadata review follow-ups (#418) — Android `getVideoMetaData` rejects files with no audio/video track (`INVALID_MEDIA`, like iOS) and reads `frameCount` from `METADATA_KEY_VIDEO_FRAME_COUNT`; image `dpiX`/`dpiY` omitted for unitless EXIF resolution; ISO-6709 parsing only accepts in-range decimal degrees instead of misreading degrees/minutes forms
+- iOS: `Audio.compress` picks an AAC bit rate the encoder supports for the output sample rate/channels instead of failing with "Cannot Encode Media" (-11861 / -12651), e.g. on low-sample-rate mono recordings
